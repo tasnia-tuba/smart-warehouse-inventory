@@ -58,3 +58,23 @@ Run Member 1's product setup first to create `products.txt`. Member 2 reads that
 Members 2 and 3 should include `src/product_manager.h` and use the shared `Product` and `ProductCatalog` definitions. Inventory quantities and batch dates belong in Member 2's module; sales transactions belong in Member 3's module. This product module owns product master data only.
 
 Each student should commit their own genuine implementation and test evidence from their own GitHub account. Do not make artificial commits to simulate contributions.
+
+## Integrated live demonstration (current modules)
+
+The integrated menu in `src/main.c` connects the existing product and inventory modules. It currently demonstrates product registration/listing, stock-in, FEFO stock-out, batch viewing, stock summary, low-stock and expiry alerts, product sorting, and file persistence.
+
+Compile from the repository root:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/main.c -o warehouse_demo
+./warehouse_demo
+```
+
+Windows PowerShell:
+
+```powershell
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/main.c -o warehouse_demo.exe
+.\\warehouse_demo.exe
+```
+
+**Integration status:** The integrated menu currently includes Member 1 and Member 2 functionality. Member 3's sales logging, analytics, restocking recommendation, and reporting functions have not yet been integrated. The complete project should not be described as finished until Member 3's module is added and the complete application is tested.
