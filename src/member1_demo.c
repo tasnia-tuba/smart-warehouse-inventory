@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 static int read_line(const char *prompt, char *buffer, size_t size)
 {
@@ -26,7 +27,7 @@ static int read_double_value(const char *prompt, double *value)
     if (!read_line(prompt, input, sizeof input))
         return 0;
     *value = strtod(input, &end);
-    return end != input && *end == '\0' && *value >= 0.0;
+    return end != input && *end == '\0' && isfinite(*value) && *value >= 0.0;
 }
 
 static int read_int_value(const char *prompt, int *value)
