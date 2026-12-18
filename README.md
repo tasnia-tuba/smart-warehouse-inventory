@@ -7,6 +7,7 @@ A menu-driven C console application for managing warehouse products, inventory b
 - `src/product_manager.h` — shared product structures and function declarations (Member 1).
 - `src/product_manager.c` — product registration, validation, update, deletion, search, sorting, and persistence (Member 1).
 - `src/member1_demo.c` — standalone menu to test Member 1's module.
+- `tests/member1_tests.c` — automated tests for Member 1's product-management functions.
 - `src/date.h`, `src/date.c` — validated calendar-date utilities used by inventory batches (Member 2).
 - `src/inventory.h`, `src/inventory.c` — batch stock, FEFO allocation, expiry alerts, stock validation, and persistence (Member 2).
 - `src/member2_demo.c` — standalone menu to test Member 2's module.
@@ -30,10 +31,21 @@ Windows PowerShell:
 
 ```powershell
 gcc -std=c11 -Wall -Wextra -pedantic src/product_manager.c src/member1_demo.c -o member1_demo.exe
-.\member1_demo.exe
+.\\member1_demo.exe
 ```
 
 The program creates `products.txt` in the current working directory and loads it when restarted. Records use a pipe-separated format. Product IDs are unique; required text fields and numeric values are validated.
+
+### Run Member 1's automated tests
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/product_manager.c tests/member1_tests.c -o member1_tests
+./member1_tests
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/product_manager.c src/member1_demo.c -o member1_demo
+MEMBER1_DEMO_BIN="$PWD/member1_demo" bash tests/test_member1_demo.sh
+```
+
+The unit tests cover empty-file loading, registration, duplicate-ID rejection, invalid-price rejection, ID lookup, update validation, alphabetical sorting, file persistence, and deletion. The interactive test also checks search by ID, name, and category, then restarts the program to verify that the saved product is still available. GitHub Actions runs both test sets automatically when relevant files change.
 
 ## Compile and run Member 2's module
 
