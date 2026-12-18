@@ -6,12 +6,15 @@ A menu-driven C console application for managing warehouse products, inventory b
 
 - `src/product_manager.h` — shared product structures and function declarations (Member 1).
 - `src/product_manager.c` — product registration, validation, update, deletion, search, sorting, and persistence (Member 1).
-- `src/member1_demo.c` — standalone menu to test Member 1's module. The full application will be integrated after Members 2 and 3 complete their modules.
+- `src/member1_demo.c` — standalone menu to test Member 1's module.
+- `src/date.h`, `src/date.c` — validated calendar-date utilities used by inventory batches (Member 2).
+- `src/inventory.h`, `src/inventory.c` — batch stock, FEFO allocation, expiry alerts, stock validation, and persistence (Member 2).
+- `src/member2_demo.c` — standalone menu to test Member 2's module.
 
 ## Member responsibilities
 
 - **Member 1:** Product registration, categorization, updating/deletion, and product search.
-- **Member 2:** Inventory transactions, batch/expiry management, and stock validation.
+- **Member 2:** Inventory transactions, batch/expiry management, FEFO stock allocation, expiry alerts, and stock validation.
 - **Member 3:** Sales analytics, restocking recommendations, and reports.
 
 ## Compile and run Member 1's module
@@ -31,6 +34,24 @@ gcc -std=c11 -Wall -Wextra -pedantic src/product_manager.c src/member1_demo.c -o
 ```
 
 The program creates `products.txt` in the current working directory and loads it when restarted. Records use a pipe-separated format. Product IDs are unique; required text fields and numeric values are validated.
+
+## Compile and run Member 2's module
+
+Compile from the repository root with GCC and a C11-compatible compiler:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/member2_demo.c -o member2_demo
+./member2_demo
+```
+
+Windows PowerShell:
+
+```powershell
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/member2_demo.c -o member2_demo.exe
+.\\member2_demo.exe
+```
+
+Run Member 1's product setup first to create `products.txt`. Member 2 reads that file and stores batches separately in `inventory_batches.txt`; transaction events are appended to `inventory_transactions.txt`. Dates use `DD-MM-YYYY`. A batch is sellable through its expiry date (inclusive); expired stock is excluded from stock-out and can be disposed using the expiry-disposal menu. FEFO sorts eligible batches by expiry date, then receipt date.
 
 ## Integration notes
 
