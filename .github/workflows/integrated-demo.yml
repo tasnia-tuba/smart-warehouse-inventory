@@ -1,0 +1,16 @@
+name: Integrated live demo build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-integrated-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Compile integrated application
+        run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/main.c -o warehouse_demo
