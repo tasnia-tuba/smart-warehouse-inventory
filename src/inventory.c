@@ -43,9 +43,13 @@ int inventory_load(Inventory *inventory, const char *filename,
     while (fgets(line, sizeof line, file) != NULL) {
         InventoryBatch b;
         char received[16], expiry[16], extra;
-        int fields = sscanf(line, "%23[^|]|%19[^|]|%d|%15[^|]|%15[^|]%c",
-                            b.batch_id, b.product_id, &b.quantity,
-                            received, expiry, &extra);
+        size_t length = strlen(line);
+        int fields;
+        while (length > 0 && (line[length - 1] == '\\n' ||
+               line[length - 1] == '\\r')) line[--length] = '\\0';
+        fields = sscanf(line, "%23[^|]|%19[^|]|%d|%15[^|]|%15[^|]|%c",
+                        b.batch_id, b.product_id, &b.quantity,
+                        received, expiry, &extra);
         if (fields == 5 && date_parse(received, &b.received_date) &&
             date_parse(expiry, &b.expiry_date) && valid_batch(&b, products) &&
             inventory->count < MAX_BATCHES &&
