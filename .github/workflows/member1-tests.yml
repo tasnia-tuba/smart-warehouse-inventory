@@ -1,0 +1,26 @@
+name: Member 1 Product Manager Tests
+
+on:
+  push:
+    paths:
+      - "src/product_manager.c"
+      - "src/product_manager.h"
+      - "tests/member1_tests.c"
+      - ".github/workflows/member1-tests.yml"
+  pull_request:
+    paths:
+      - "src/product_manager.c"
+      - "src/product_manager.h"
+      - "tests/member1_tests.c"
+      - ".github/workflows/member1-tests.yml"
+
+jobs:
+  member1-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Compile Member 1 tests
+        run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/product_manager.c tests/member1_tests.c -o member1_tests
+      - name: Run Member 1 tests
+        run: ./member1_tests
