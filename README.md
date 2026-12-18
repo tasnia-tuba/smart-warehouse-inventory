@@ -41,9 +41,11 @@ The program creates `products.txt` in the current working directory and loads it
 ```bash
 gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/product_manager.c tests/member1_tests.c -o member1_tests
 ./member1_tests
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/product_manager.c src/member1_demo.c -o member1_demo
+MEMBER1_DEMO_BIN="$PWD/member1_demo" bash tests/test_member1_demo.sh
 ```
 
-The tests cover empty-file loading, registration, duplicate-ID rejection, invalid-price rejection, ID lookup, update validation, alphabetical sorting, file persistence, and deletion. GitHub Actions runs these tests automatically when relevant files change.
+The unit tests cover empty-file loading, registration, duplicate-ID rejection, invalid-price rejection, ID lookup, update validation, alphabetical sorting, file persistence, and deletion. The interactive test also checks search by ID, name, and category, then restarts the program to verify that the saved product is still available. GitHub Actions runs both test sets automatically when relevant files change.
 
 ## Compile and run Member 2's module
 
