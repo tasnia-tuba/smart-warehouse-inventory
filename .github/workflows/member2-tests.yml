@@ -1,0 +1,20 @@
+name: C11 build and Member 2 tests
+
+on:
+  push:
+    branches: [main, member-2-inventory]
+  pull_request:
+    branches: [main]
+
+jobs:
+  member2-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build Member 2 demo
+        run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c src/member2_demo.c -o member2_demo
+      - name: Build and run Member 2 tests
+        run: |
+          gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/inventory.c src/product_manager.c tests/member2_tests.c -o member2_tests
+          ./member2_tests
