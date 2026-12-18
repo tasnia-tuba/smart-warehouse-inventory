@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 
 static int valid_text(const char *value, size_t capacity)
 {
@@ -22,7 +23,7 @@ static int valid_product(const Product *p)
            valid_text(p->name, NAME_LENGTH) &&
            valid_text(p->category, CATEGORY_LENGTH) &&
            valid_text(p->supplier, SUPPLIER_LENGTH) &&
-           p->unit_price >= 0.0 &&
+           isfinite(p->unit_price) && p->unit_price >= 0.0 &&
            p->reorder_level >= 0;
 }
 
