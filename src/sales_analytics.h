@@ -52,4 +52,6 @@ int sales_write_report(const SalesLog *sales, const Inventory *inventory,
                        const ProductCatalog *products, Date start, Date end,
                        const char *filename);
 
+void member3_menu(void);
+
 #endif
