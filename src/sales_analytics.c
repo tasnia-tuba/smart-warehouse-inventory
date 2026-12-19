@@ -38,8 +38,8 @@ int sales_load(SalesLog *sales, const ProductCatalog *products,
 
         /* Remove the line ending before checking for unexpected extra data. */
         while (length > 0 &&
-               (line[length - 1] == '\\n' || line[length - 1] == '\\r')) {
-            line[--length] = '\\0';
+               (line[length - 1] == '\n' || line[length - 1] == '\r')) {
+            line[--length] = '\0';
         }
 
         fields = sscanf(line, "%19[^|]|%d|%15[^|]|%c",
