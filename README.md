@@ -38,13 +38,14 @@ Member 3's implementation is in:
 
 - `src/sales_analytics.h` — sales records, analytics and report interfaces.
 - `src/sales_analytics.c` — validated sale recording, sales persistence, period totals, average daily sales, restocking calculations, and reports.
-- `src/member3_demo.c` — standalone console menu for Member 3's responsibilities.
+- `src/member3_menu.c` — Member 3 submenu used by the integrated application.
+- `src/member3_demo.c` — standalone launcher for the same Member 3 menu.
 - `tests/member3_sales_tests.c` — automated tests for sales, validation, persistence, restocking and report output.
 
 Compile and run the Member 3 menu:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c src/member3_demo.c -lm -o member3_demo
+gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c src/member3_menu.c src/member3_demo.c -lm -o member3_demo
 ./member3_demo
 ```
 
@@ -76,7 +77,7 @@ GitHub Actions runs the Member 3 tests and compiles the Member 3 demonstration w
 
 ## Integrated application status
 
-`src/main.c` currently provides the integrated Member 1 and Member 2 menu. Member 3 is implemented and runnable through `src/member3_demo.c`; its sales functions are not yet wired into the shared `src/main.c` menu. The full integrated demonstration should be updated and tested before claiming the entire group application is fully integrated.
+`src/main.c` now includes option 9 for the Member 3 sales analytics submenu. The same submenu is also available as a separate demonstration through `src/member3_demo.c`. The integrated menu saves shared product and inventory data before opening the submenu and reloads inventory after it closes so sales deductions are reflected.
 
 ## Development and contribution
 
