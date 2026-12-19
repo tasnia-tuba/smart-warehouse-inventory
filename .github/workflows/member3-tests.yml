@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile and run Member 3 tests
         run: |
-          gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c tests/member3_sales_tests.c -lm -o member3_sales_tests
+          gcc -Isrc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c tests/member3_sales_tests.c -lm -o member3_sales_tests
           ./member3_sales_tests
       - name: Compile Member 3 demonstration
         run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c src/member3_demo.c -lm -o member3_demo
