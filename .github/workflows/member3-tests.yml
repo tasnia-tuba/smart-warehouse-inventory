@@ -7,6 +7,7 @@ on:
       - "src/sales_analytics.c"
       - "src/sales_analytics.h"
       - "src/member3_demo.c"
+      - "src/member3_menu.c"
       - "src/date.c"
       - "src/date.h"
       - "src/inventory.c"
@@ -39,4 +40,4 @@ jobs:
           gcc -Isrc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c tests/member3_sales_tests.c -lm -o member3_sales_tests
           ./member3_sales_tests
       - name: Compile Member 3 demonstration
-        run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c src/member3_demo.c -lm -o member3_demo
+        run: gcc -std=c11 -Wall -Wextra -Wpedantic -pedantic-errors src/date.c src/product_manager.c src/inventory.c src/sales_analytics.c src/member3_menu.c src/member3_demo.c -lm -o member3_demo
