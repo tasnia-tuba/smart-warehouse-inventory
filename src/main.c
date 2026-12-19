@@ -1,5 +1,6 @@
 #include "product_manager.h"
 #include "inventory.h"
+#include "sales_analytics.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -185,6 +186,7 @@ int main(void)
         puts("6. View stock summary");
         puts("7. View expiry and low-stock alerts");
         puts("8. Sort products by name");
+        puts("9. Member 3: Sales analytics and reporting");
         puts("0. Save and exit");
         if (!read_int("Choose an option: ", &choice)) {
             puts("Invalid menu choice.");
@@ -211,6 +213,18 @@ int main(void)
             show_stock_summary(&inventory, &products);
         } else if (choice == 7) {
             show_all_alerts(&inventory, &products);
+        } else if (choice == 9) {
+            if (!save_products(&products, DATA_FILE) ||
+                !inventory_save(&inventory, INVENTORY_FILE)) {
+                puts("Could not save current data. Member 3 menu was not opened.");
+                continue;
+            }
+            member3_menu();
+            if (!load_products(&products, DATA_FILE) ||
+                !inventory_load(&inventory, INVENTORY_FILE, &products)) {
+                puts("Could not reload data after Member 3 menu.");
+                return 1;
+            }
         } else if (choice == 8) {
             sort_products_by_name(&products);
             if (save_products(&products, DATA_FILE))
