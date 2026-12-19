@@ -168,6 +168,24 @@ static void update_product_flow(ProductCatalog *products)
     puts("Product updated and saved.");
 }
 
+static int product_has_sales_history(const char *product_id)
+{
+    FILE *file = fopen(SALES_FILE, "r");
+    char line[128];
+    if (file == NULL) return 0;
+
+    while (fgets(line, sizeof line, file) != NULL) {
+        char recorded_id[ID_LENGTH];
+        if (sscanf(line, "%19[^|]", recorded_id) == 1 &&
+            strcmp(recorded_id, product_id) == 0) {
+            fclose(file);
+            return 1;
+        }
+    }
+    fclose(file);
+    return 0;
+}
+
 static void delete_product_flow(ProductCatalog *products,
                                 const Inventory *inventory)
 {
@@ -184,13 +202,18 @@ static void delete_product_flow(ProductCatalog *products,
         return;
     }
 
-    /* Keep inventory batches and sales history linked to valid products. */
+    /* Preserve valid references in inventory and the persistent sales log. */
     for (i = 0; i < inventory->count; ++i) {
         if (strcmp(inventory->batches[i].product_id, id) == 0) {
             puts("Deletion rejected: this product has inventory batch history.");
-            puts("Issue or dispose of its stock first; historical batches are retained.");
+            puts("Inventory batches are retained to preserve the stock audit trail.");
             return;
         }
+    }
+    if (product_has_sales_history(id)) {
+        puts("Deletion rejected: this product has sales history.");
+        puts("Keep the product record so historical sales remain identifiable.");
+        return;
     }
 
     if (!delete_product(products, id)) {
