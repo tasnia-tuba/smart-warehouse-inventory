@@ -208,18 +208,18 @@ static void delete_product_flow(ProductCatalog *products,
 static int contains_case_insensitive(const char *text, const char *query)
 {
     size_t i, j;
-    if (text == NULL || query == NULL || query[0] == '\\0')
+    if (text == NULL || query == NULL || query[0] == '\0')
         return 0;
 
-    for (i = 0; text[i] != '\\0'; ++i) {
-        for (j = 0; query[j] != '\\0' && text[i + j] != '\\0'; ++j) {
+    for (i = 0; text[i] != '\0'; ++i) {
+        for (j = 0; query[j] != '\0' && text[i + j] != '\0'; ++j) {
             char a = text[i + j];
             char b = query[j];
             if (a >= 'A' && a <= 'Z') a = (char)(a - 'A' + 'a');
             if (b >= 'A' && b <= 'Z') b = (char)(b - 'A' + 'a');
             if (a != b) break;
         }
-        if (query[j] == '\\0') return 1;
+        if (query[j] == '\0') return 1;
     }
     return 0;
 }
@@ -231,7 +231,7 @@ static void search_products_flow(const ProductCatalog *products)
     size_t i;
     int found = 0;
 
-    puts("\\n=== PRODUCT SEARCH ===");
+    puts("\n=== PRODUCT SEARCH ===");
     puts("1. Search by ID");
     puts("2. Search by name (partial, case-insensitive)");
     puts("3. Filter by category (partial, case-insensitive)");
@@ -247,8 +247,8 @@ static void search_products_flow(const ProductCatalog *products)
     if (mode == 1) {
         const Product *p = find_product_by_id(products, query);
         if (p != NULL) {
-            puts("\\nID | Name | Category | Unit price | Supplier | Reorder level");
-            printf("%s | %s | %s | %.2f | %s | %d\\n",
+            puts("\nID | Name | Category | Unit price | Supplier | Reorder level");
+            printf("%s | %s | %s | %.2f | %s | %d\n",
                    p->id, p->name, p->category, p->unit_price,
                    p->supplier, p->reorder_level);
         } else {
@@ -257,13 +257,13 @@ static void search_products_flow(const ProductCatalog *products)
         return;
     }
 
-    puts("\\nID | Name | Category | Unit price | Supplier | Reorder level");
+    puts("\nID | Name | Category | Unit price | Supplier | Reorder level");
     puts("----------------------------------------------------------------");
     for (i = 0; i < products->count; ++i) {
         const Product *p = &products->items[i];
         const char *field = mode == 2 ? p->name : p->category;
         if (contains_case_insensitive(field, query)) {
-            printf("%s | %s | %s | %.2f | %s | %d\\n",
+            printf("%s | %s | %s | %.2f | %s | %d\n",
                    p->id, p->name, p->category, p->unit_price,
                    p->supplier, p->reorder_level);
             found = 1;
