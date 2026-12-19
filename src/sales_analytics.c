@@ -33,9 +33,18 @@ int sales_load(SalesLog *sales, const ProductCatalog *products,
     while (fgets(line, sizeof line, file) != NULL) {
         SaleRecord record;
         char date_text[16], extra;
-        int fields = sscanf(line, "%19[^|]|%d|%15[^|]|%c",
-                            record.product_id, &record.quantity,
-                            date_text, &extra);
+        size_t length = strlen(line);
+        int fields;
+
+        /* Remove the line ending before checking for unexpected extra data. */
+        while (length > 0 &&
+               (line[length - 1] == '\\n' || line[length - 1] == '\\r')) {
+            line[--length] = '\\0';
+        }
+
+        fields = sscanf(line, "%19[^|]|%d|%15[^|]|%c",
+                        record.product_id, &record.quantity,
+                        date_text, &extra);
         if (fields == 3 && record.quantity > 0 &&
             valid_product_id(record.product_id) &&
             find_product_by_id(products, record.product_id) != NULL &&
