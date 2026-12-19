@@ -114,7 +114,7 @@ void member3_menu(void)
         !inventory_load(&inventory, INVENTORY_FILE, &products) ||
         !sales_load(&sales, &products, SALES_FILE)) {
         puts("Could not load one or more data files.");
-        return 1;
+        return;
     }
 
     for (;;) {
@@ -159,5 +159,5 @@ void member3_menu(void)
             puts("Unknown option. Try again.");
         }
     }
-    return 0;
+    return;
 }
